@@ -1,0 +1,13 @@
+argo-cd:
+  global:
+    affinity:
+      nodeAffinity:
+        type: hard
+        matchExpressions:
+          - key: node-role.kubernetes.io/control-plane
+            operator: DoesNotExist
+  dex:
+    enabled: false
+  
+  notifications:
+    enabled: false

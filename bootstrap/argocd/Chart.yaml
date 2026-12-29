@@ -1,0 +1,10 @@
+apiVersion: v2
+name: argocd
+description: Enterprise Argo CD deployment
+type: application
+version: 0.1.0
+
+dependencies:
+  - name: argo-cd
+    version: "10.20.14"
+    repository: "https://argoproj.github.io/argo-helm"
