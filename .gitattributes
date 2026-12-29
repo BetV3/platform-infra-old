@@ -1,0 +1,40 @@
+# --- Line endings -------------------------------------------------------------
+# LF everywhere, on every OS. CRLF breaks shebangs in scripts and in ConfigMaps
+# that embed them.
+* text=auto eol=lf
+
+# --- Encrypted files ----------------------------------------------------------
+# Never merge these line by line. SOPS signs the whole file, so a merge that
+# looks clean can still fail to decrypt in the cluster. If both sides changed,
+# Git reports a conflict: pick one version, then redo the other edit.
+*.sops.* -merge
+*.enc.* -merge
+**/group_vars/**/vault.yml -merge
+**/group_vars/**/vault.yaml -merge
+**/host_vars/**/vault.yml -merge
+**/host_vars/**/vault.yaml -merge
+# The SOPS config itself is plaintext, so it merges normally
+.sops.yaml merge
+
+# --- Generated files ----------------------------------------------------------
+# Collapsed in GitHub pull request diffs
+Chart.lock linguist-generated
+.terraform.lock.hcl linguist-generated
+
+# --- Diffs --------------------------------------------------------------------
+# Show the enclosing function or heading in diff hunks
+*.sh diff=bash
+*.py diff=python
+*.md diff=markdown
+
+# --- Binary files -------------------------------------------------------------
+*.tgz binary
+*.gz binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
