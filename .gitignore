@@ -1,0 +1,104 @@
+# --- Secrets and credentials --------------------------------------------------
+# There is deliberately no broad "*secret*" rule. Encrypted secrets (SOPS,
+# Sealed Secrets, Ansible Vault), ExternalSecrets and Helm templates such as
+# templates/secret.yaml belong in Git, and a manifest that is silently ignored
+# is never deployed.
+
+# Plaintext working copies: give any decrypted file one of these suffixes
+*.dec
+*.dec.*
+*.decrypted
+*.decrypted.*
+*.plain.yaml
+*.plain.yml
+.secrets/
+
+# Private keys (TLS, SSH, age/SOPS)
+*.pem
+*.key
+*.p12
+*.pfx
+*.agekey
+key.txt
+keys.txt
+id_rsa
+id_ecdsa
+id_ed25519
+
+# Cluster access (files only, so a role or directory can be named kubeconfig)
+kubeconfig
+!kubeconfig/
+kubeconfig.yaml
+kubeconfig.yml
+*.kubeconfig
+.kube/
+
+# Cloud credentials
+credentials.json
+*-credentials.json
+service-account.json
+*-service-account.json
+
+# Environment files
+.env
+.env.*
+!.env.example
+.envrc
+secret.env
+secrets.env
+*.secret.env
+*.secrets.env
+
+# Ansible Vault password files
+.vault_pass*
+.vault-pass*
+vault_pass.txt
+vault_password.txt
+
+# --- Helm ---------------------------------------------------------------------
+# Packaged charts and downloaded dependencies. Commit Chart.lock.
+*.tgz
+
+# --- Ansible ------------------------------------------------------------------
+*.retry
+.ansible/
+fact_cache/
+# Installed from requirements.yml
+ansible_collections/
+
+# Python environments used to run Ansible
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- Terraform / OpenTofu -----------------------------------------------------
+# Commit .terraform.lock.hcl. State and plans can contain secrets in plaintext.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+# Often holds credentials. Commit a *.tfvars.example instead.
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# --- Local files --------------------------------------------------------------
+tmp/
+.cache/
+*.log
+*.bak
+*.orig
+
+# --- Editors and OS -----------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
